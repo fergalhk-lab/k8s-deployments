@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: hccm
+  name: kube-system
 ---
 ---
 # Source: hcloud-cloud-controller-manager/templates/serviceaccount.yaml
@@ -9,7 +9,7 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: hcloud-cloud-controller-manager
-  namespace: hccm
+  namespace: kube-system
 
 ---
 # Source: hcloud-cloud-controller-manager/templates/clusterrole.yml
@@ -92,7 +92,7 @@ roleRef:
 subjects:
   - kind: ServiceAccount
     name: hcloud-cloud-controller-manager
-    namespace: hccm
+    namespace: kube-system
 
 ---
 # Source: hcloud-cloud-controller-manager/templates/deployment.yaml
@@ -100,7 +100,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: hcloud-cloud-controller-manager
-  namespace: hccm
+  namespace: kube-system
 spec:
   replicas: 1
   revisionHistoryLimit: 2
