@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: k8s-addons
+  name: cni-flannel
   namespace: argocd
 spec:
   generators:
@@ -9,14 +9,11 @@ spec:
       generators:
       - clusters:
           selector:
-            matchExpressions:
-            - key: cluster-type
-              operator: NotIn
-              values:
-              - management
+            matchLabels:
+              deploy-cni: flannel
       - git:
           directories:
-          - path: groups/k8s-addons/*
+          - path: groups/cni-flannel/*
           repoURL: https://github.com/fergalhk-lab/k8s-deployments
           revision: HEAD
   goTemplate: true
@@ -26,7 +23,7 @@ spec:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: k8s-addons-{{.name}}-{{.path.basename}}
+      name: cni-flannel-{{.name}}-{{.path.basename}}
     spec:
       destination:
         namespace: '{{.path.basename}}'
