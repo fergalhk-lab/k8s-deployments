@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: dev-01
+  name: dev-02
 ---
 ---
 # Source: hetzner-cluster/templates/cluster.yaml
 apiVersion: cluster.x-k8s.io/v1beta1
 kind: Cluster
 metadata:
-  name: dev-01
+  name: dev-02
   labels:
     cloud-provider: hetzner
     bootstrapped-by: capi
@@ -24,11 +24,11 @@ spec:
   controlPlaneRef:
     apiVersion: controlplane.cluster.x-k8s.io/v1beta1
     kind: KubeadmControlPlane
-    name: dev-01-control-plane
+    name: dev-02-control-plane
   infrastructureRef:
     apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
     kind: HetznerCluster
-    name: dev-01
+    name: dev-02
 
 ---
 # Source: hetzner-cluster/templates/secret-hetzner.yaml
@@ -53,7 +53,7 @@ spec:
 apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
 kind: HCloudMachineTemplate
 metadata:
-  name: dev-01-control-plane
+  name: dev-02-control-plane
 spec:
   template:
     spec:
@@ -66,7 +66,7 @@ spec:
 apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
 kind: HCloudMachineTemplate
 metadata:
-  name: dev-01-md-0
+  name: dev-02-md-0
 spec:
   template:
     spec:
@@ -107,7 +107,7 @@ spec:
 apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
 kind: HetznerCluster
 metadata:
-  name: dev-01
+  name: dev-02
 spec:
   controlPlaneEndpoint:
     host: ""
@@ -138,7 +138,7 @@ spec:
 apiVersion: bootstrap.cluster.x-k8s.io/v1beta1
 kind: KubeadmConfigTemplate
 metadata:
-  name: dev-01-md-0
+  name: dev-02-md-0
 spec:
   template:
     spec:
@@ -280,7 +280,7 @@ spec:
 apiVersion: controlplane.cluster.x-k8s.io/v1beta1
 kind: KubeadmControlPlane
 metadata:
-  name: dev-01-control-plane
+  name: dev-02-control-plane
 spec:
   kubeadmConfigSpec:
     clusterConfiguration:
@@ -496,7 +496,7 @@ spec:
     infrastructureRef:
       apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
       kind: HCloudMachineTemplate
-      name: dev-01-control-plane
+      name: dev-02-control-plane
   replicas: 3
   version: 1.35.3
 
@@ -506,27 +506,27 @@ apiVersion: cluster.x-k8s.io/v1beta1
 kind: MachineDeployment
 metadata:
   labels:
-    nodepool: dev-01-md-0
-  name: dev-01-md-0
+    nodepool: dev-02-md-0
+  name: dev-02-md-0
 spec:
-  clusterName: dev-01
+  clusterName: dev-02
   replicas: 3
   template:
     metadata:
       labels:
-        nodepool: dev-01-md-0
+        nodepool: dev-02-md-0
     spec:
       bootstrap:
         configRef:
           apiVersion: bootstrap.cluster.x-k8s.io/v1beta1
           kind: KubeadmConfigTemplate
-          name: dev-01-md-0
-      clusterName: dev-01
+          name: dev-02-md-0
+      clusterName: dev-02
       failureDomain: nbg1
       infrastructureRef:
         apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
         kind: HCloudMachineTemplate
-        name: dev-01-md-0
+        name: dev-02-md-0
       version: 1.35.3
 
 ---
@@ -534,9 +534,9 @@ spec:
 apiVersion: cluster.x-k8s.io/v1beta1
 kind: MachineHealthCheck
 metadata:
-  name: dev-01-control-plane-unhealthy-5m
+  name: dev-02-control-plane-unhealthy-5m
 spec:
-  clusterName: dev-01
+  clusterName: dev-02
   maxUnhealthy: 100%
   nodeStartupTimeout: 15m
   remediationTemplate:
@@ -559,9 +559,9 @@ spec:
 apiVersion: cluster.x-k8s.io/v1beta1
 kind: MachineHealthCheck
 metadata:
-  name: dev-01-md-0-unhealthy-5m
+  name: dev-02-md-0-unhealthy-5m
 spec:
-  clusterName: dev-01
+  clusterName: dev-02
   maxUnhealthy: 100%
   nodeStartupTimeout: 10m
   remediationTemplate:
@@ -570,7 +570,7 @@ spec:
     name: worker-remediation-request
   selector:
     matchLabels:
-      nodepool: dev-01-md-0
+      nodepool: dev-02-md-0
   unhealthyConditions:
   - status: Unknown
     timeout: 180s
