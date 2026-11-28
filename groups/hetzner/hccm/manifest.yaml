@@ -135,7 +135,6 @@ spec:
 
         - key: "node.kubernetes.io/not-ready"
           effect: "NoExecute"
-      hostNetwork: true
       containers:
         - name: hcloud-cloud-controller-manager
           securityContext:
@@ -150,8 +149,6 @@ spec:
             - "--feature-gates=CloudControllerManagerWatchBasedRoutesReconciliation=true"
             - "--route-reconciliation-period=30s"
             - "--webhook-secure-port=0"
-            - "--allocate-node-cidrs=true"
-            - "--cluster-cidr=10.244.0.0/16"
             - "--leader-elect=false"
           env:
             - name: HCLOUD_TOKEN
@@ -171,11 +168,6 @@ spec:
                   key: robot-user
                   name: hcloud
                   optional: true
-            - name: HCLOUD_NETWORK
-              valueFrom:
-                secretKeyRef:
-                  key: network
-                  name: hcloud
           image: docker.io/hetznercloud/hcloud-cloud-controller-manager:v1.39.3 # x-releaser-pleaser-version
           ports:
             - name: metrics
