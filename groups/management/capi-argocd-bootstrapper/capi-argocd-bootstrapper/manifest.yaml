@@ -1,10 +1,3 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: capi-argocd-bootstrapper
-  annotations:
-    argocd.argoproj.io/sync-options: Prune=false
----
 ---
 # Source: capi-argocd-bootstrapper/templates/serviceaccount.yaml
 apiVersion: v1

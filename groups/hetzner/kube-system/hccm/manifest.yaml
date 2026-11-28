@@ -177,8 +177,3 @@ spec:
               cpu: 100m
               memory: 50Mi
       priorityClassName: "system-cluster-critical"
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: hccm

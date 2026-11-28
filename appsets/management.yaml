@@ -13,7 +13,7 @@ spec:
               cluster-type: management
       - git:
           directories:
-          - path: groups/management/*
+          - path: groups/management/*/*
           repoURL: https://github.com/fergalhk-lab/k8s-deployments
           revision: HEAD
   goTemplate: true
@@ -26,7 +26,7 @@ spec:
       name: management-{{.name}}-{{.path.basename}}
     spec:
       destination:
-        namespace: '{{.path.basename}}'
+        namespace: '{{index .path.segments 2}}'
         server: '{{.server}}'
       project: default
       source:
@@ -37,5 +37,11 @@ spec:
         automated:
           prune: true
           selfHeal: true
+        retry:
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 5m
+          limit: 5
         syncOptions:
         - ServerSideApply=true

@@ -1,0 +1,71 @@
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "argocd"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "capi-argocd-bootstrapper"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "cert-manager"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "cluster-api-operator"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "external-dns"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "external-secrets"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "flannel"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "kube-prometheus-stack"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
