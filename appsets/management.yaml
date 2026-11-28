@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: management
+  namespace: argocd
+spec:
+  generators:
+  - matrix:
+      generators:
+      - clusters:
+          selector:
+            matchLabels:
+              cluster-type: management
+      - git:
+          directories:
+          - path: groups/management/*
+          repoURL: https://github.com/fergalhk-lab/k8s-deployments
+          revision: HEAD
+  goTemplate: true
+  goTemplateOptions:
+  - missingkey=error
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: management-{{.name}}-{{.path.basename}}
+    spec:
+      destination:
+        namespace: '{{.path.basename}}'
+        server: '{{.server}}'
+      project: default
+      source:
+        path: '{{.path.path}}'
+        repoURL: https://github.com/fergalhk-lab/k8s-deployments
+        targetRevision: HEAD
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - ServerSideApply=true
