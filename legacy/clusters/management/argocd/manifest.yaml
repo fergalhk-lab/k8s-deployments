@@ -34076,3 +34076,22 @@ spec:
       metadata:
         labels:
           app.kubernetes.io/part-of: argocd
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  labels:
+    argocd.argoproj.io/secret-type: cluster
+    cluster-type: management
+  name: cluster-local
+  namespace: argocd
+stringData:
+  config: |
+    {
+      "tlsClientConfig": {
+        "insecure": false
+      }
+    }
+  name: management
+  server: https://kubernetes.default.svc
+type: Opaque
