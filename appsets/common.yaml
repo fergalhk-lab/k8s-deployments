@@ -7,8 +7,7 @@ spec:
   generators:
   - matrix:
       generators:
-      - clusters:
-          selector: {}
+      - clusters: {}
       - git:
           directories:
           - path: groups/common/*
