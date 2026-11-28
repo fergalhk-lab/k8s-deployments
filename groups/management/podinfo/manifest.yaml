@@ -128,7 +128,7 @@ spec:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: podinfo-grpc-test-1gq87
+  name: podinfo-grpc-test-mvnvs
   namespace: podinfo
   labels:
     helm.sh/chart: podinfo-6.17.0
@@ -153,7 +153,7 @@ spec:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: podinfo-jwt-test-yfh5j
+  name: podinfo-jwt-test-khpdr
   namespace: podinfo
   labels:
     helm.sh/chart: podinfo-6.17.0
@@ -186,7 +186,7 @@ spec:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: podinfo-service-test-c4olz
+  name: podinfo-service-test-kzlsu
   namespace: podinfo
   labels:
     helm.sh/chart: podinfo-6.17.0

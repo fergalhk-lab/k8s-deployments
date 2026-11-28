@@ -9,6 +9,13 @@ apiVersion: cluster.x-k8s.io/v1beta1
 kind: Cluster
 metadata:
   name: dev-01
+  labels:
+    cloud-provider: hetzner
+    bootstrapped-by: capi
+
+    cluster-type: apps
+
+
 spec:
   clusterNetwork:
     pods:
