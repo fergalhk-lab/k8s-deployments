@@ -1,0 +1,44 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: k8s-addons
+  namespace: argocd
+spec:
+  generators:
+  - matrix:
+      generators:
+      - clusters:
+          selector:
+            matchExpressions:
+            - key: cluster-type
+              operator: NotIn
+              values:
+              - management
+      - git:
+          directories:
+          - path: groups/k8s-addons/*
+          repoURL: https://github.com/fergalhk-lab/k8s-deployments
+          revision: HEAD
+  goTemplate: true
+  goTemplateOptions:
+  - missingkey=error
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: k8s-addons-{{.name}}-{{.path.basename}}
+    spec:
+      destination:
+        namespace: '{{.path.basename}}'
+        server: '{{.server}}'
+      project: default
+      source:
+        path: '{{.path.path}}'
+        repoURL: https://github.com/fergalhk-lab/k8s-deployments
+        targetRevision: HEAD
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - ServerSideApply=true
