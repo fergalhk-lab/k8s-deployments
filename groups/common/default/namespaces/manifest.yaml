@@ -12,6 +12,15 @@ metadata:
 apiVersion: v1
 kind: Namespace
 metadata:
+  name: "billsplit"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
   name: "capi-argocd-bootstrapper"
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
