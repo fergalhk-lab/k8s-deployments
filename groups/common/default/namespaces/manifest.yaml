@@ -3,6 +3,15 @@
 apiVersion: v1
 kind: Namespace
 metadata:
+  name: "ack-iam-controller"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
   name: "argocd"
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
@@ -85,5 +94,14 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: "kube-prometheus-stack"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "kyverno"
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false

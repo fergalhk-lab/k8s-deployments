@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: common-kyverno-policies
+  namespace: argocd
+spec:
+  generators:
+  - clusters:
+      selector: {}
+  goTemplate: true
+  goTemplateOptions:
+  - missingkey=error
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: common-{{.name}}-kyverno-policies
+    spec:
+      destination:
+        namespace: kyverno
+        server: '{{.server}}'
+      project: default
+      source:
+        path: groups/common/kyverno/kyverno-policies
+        repoURL: https://github.com/fergalhk-lab/k8s-deployments
+        targetRevision: HEAD
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        retry:
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 5m
+          limit: 5
+        syncOptions:
+        - ServerSideApply=true
