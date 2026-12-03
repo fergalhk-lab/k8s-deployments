@@ -1,0 +1,165 @@
+---
+# Source: application/templates/serviceaccounts.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: "sync-management"
+  namespace: "firewall-sync"
+  labels:
+    app.kubernetes.io/name: "sync-management"
+    app.kubernetes.io/part-of: "firewall-sync"
+    app.kubernetes.io/managed-by: Helm
+
+---
+# Source: application/templates/serviceaccounts.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: "sync-apps-01"
+  namespace: "firewall-sync"
+  labels:
+    app.kubernetes.io/name: "sync-apps-01"
+    app.kubernetes.io/part-of: "firewall-sync"
+    app.kubernetes.io/managed-by: Helm
+
+---
+# Source: application/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: "sync-management"
+  namespace: "firewall-sync"
+  labels:
+    app.kubernetes.io/name: "sync-management"
+    app.kubernetes.io/part-of: "firewall-sync"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: "sync-management"
+            app.kubernetes.io/part-of: "firewall-sync"
+            app.kubernetes.io/managed-by: Helm
+          annotations:
+            kubectl.kubernetes.io/default-container: main
+        spec:
+          containers:
+          - args:
+            - --source-provider
+            - cloudflare
+            - --destination-type
+            - hetzner-firewall
+            - --name
+            - cloudflare-ingress
+            - --port
+            - "443"
+            - --mode
+            - sync
+            env:
+            - name: HCLOUD_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  key: token
+                  name: hetzner-token-management
+            image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/firewall-sync:92375daa867dd3c71c8f58f49b021bd3b11ae3b6
+            name: main
+            resources:
+              limits:
+                memory: 32Mi
+              requests:
+                cpu: 10m
+                memory: 32Mi
+          restartPolicy: OnFailure
+          serviceAccountName: sync-management
+
+---
+# Source: application/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: "sync-apps-01"
+  namespace: "firewall-sync"
+  labels:
+    app.kubernetes.io/name: "sync-apps-01"
+    app.kubernetes.io/part-of: "firewall-sync"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: "sync-apps-01"
+            app.kubernetes.io/part-of: "firewall-sync"
+            app.kubernetes.io/managed-by: Helm
+          annotations:
+            kubectl.kubernetes.io/default-container: main
+        spec:
+          containers:
+          - args:
+            - --source-provider
+            - cloudflare
+            - --destination-type
+            - hetzner-firewall
+            - --name
+            - cloudflare-ingress
+            - --port
+            - "443"
+            - --mode
+            - sync
+            env:
+            - name: HCLOUD_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  key: token
+                  name: hetzner-token-apps-01
+            image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/firewall-sync:92375daa867dd3c71c8f58f49b021bd3b11ae3b6
+            name: main
+            resources:
+              limits:
+                memory: 32Mi
+              requests:
+                cpu: 10m
+                memory: 32Mi
+          restartPolicy: OnFailure
+          serviceAccountName: sync-apps-01
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: hetzner-token-management
+  namespace: firewall-sync
+spec:
+  data:
+  - remoteRef:
+      key: apikeys/hetzner/management
+    secretKey: token
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: aws-secrets-manager
+  target:
+    name: hetzner-token-management
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: hetzner-token-apps-01
+  namespace: firewall-sync
+spec:
+  data:
+  - remoteRef:
+      key: apikeys/hetzner/apps-01
+    secretKey: token
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: aws-secrets-manager
+  target:
+    name: hetzner-token-apps-01
