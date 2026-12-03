@@ -13496,10 +13496,10 @@ spec:
             readOnlyRootFilesystem: true
           resources:
             limits:
-              memory: 96Mi
+              memory: 128Mi
             requests:
-              cpu: 5m
-              memory: 96Mi
+              cpu: 10m
+              memory: 128Mi
       nodeSelector:
         kubernetes.io/os: "linux"
 
