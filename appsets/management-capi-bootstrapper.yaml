@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: management-capi-argocd-bootstrapper
+  name: management-capi-bootstrapper
   namespace: argocd
 spec:
   generators:
@@ -16,14 +16,14 @@ spec:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: management-{{.name}}-capi-argocd-bootstrapper
+      name: management-{{.name}}-capi-bootstrapper
     spec:
       destination:
-        namespace: capi-argocd-bootstrapper
+        namespace: capi-bootstrapper
         server: '{{.server}}'
       project: default
       source:
-        path: groups/management/capi-argocd-bootstrapper/capi-argocd-bootstrapper
+        path: groups/management/capi-bootstrapper/capi-bootstrapper
         repoURL: https://github.com/fergalhk-lab/k8s-deployments
         targetRevision: HEAD
       syncPolicy:
