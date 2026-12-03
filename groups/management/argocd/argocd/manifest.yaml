@@ -34083,6 +34083,7 @@ metadata:
   labels:
     argocd.argoproj.io/secret-type: cluster
     cluster-type: management
+    kube-distribution: k3s
   name: cluster-local
   namespace: argocd
 stringData:
