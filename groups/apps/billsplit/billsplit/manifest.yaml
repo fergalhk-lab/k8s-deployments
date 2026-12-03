@@ -88,7 +88,7 @@ spec:
           value: arn:aws:iam::740994137039:role/k8s-mgmt-billsplit
         - name: AWS_WEB_IDENTITY_TOKEN_FILE
           value: /var/run/secrets/eks.amazonaws.com/serviceaccount/token
-        image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/apps/billsplit:50c25025e923efefb8f4def39ffd70ed1aff7f76
+        image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/apps/billsplit:6c000a4a294d569daba36e305e2023215926ce7d
         name: main
         readinessProbe:
           httpGet:
@@ -160,7 +160,7 @@ spec:
               value: arn:aws:iam::740994137039:role/k8s-mgmt-billsplit
             - name: AWS_WEB_IDENTITY_TOKEN_FILE
               value: /var/run/secrets/eks.amazonaws.com/serviceaccount/token
-            image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/apps/billsplit:50c25025e923efefb8f4def39ffd70ed1aff7f76
+            image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/apps/billsplit:6c000a4a294d569daba36e305e2023215926ce7d
             name: main
             resources:
               limits:
