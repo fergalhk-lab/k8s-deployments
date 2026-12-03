@@ -1,0 +1,40 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: management-cluster-api-operator
+  namespace: argocd
+spec:
+  generators:
+  - clusters:
+      selector:
+        matchLabels:
+          cluster-type: management
+  goTemplate: true
+  goTemplateOptions:
+  - missingkey=error
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: management-{{.name}}-cluster-api-operator
+    spec:
+      destination:
+        namespace: cluster-api-operator
+        server: '{{.server}}'
+      project: default
+      source:
+        path: groups/management/cluster-api-operator/cluster-api-operator
+        repoURL: https://github.com/fergalhk-lab/k8s-deployments
+        targetRevision: HEAD
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        retry:
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 5m
+          limit: 5
+        syncOptions:
+        - ServerSideApply=true

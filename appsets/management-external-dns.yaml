@@ -1,21 +1,14 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: management
+  name: management-external-dns
   namespace: argocd
 spec:
   generators:
-  - matrix:
-      generators:
-      - clusters:
-          selector:
-            matchLabels:
-              cluster-type: management
-      - git:
-          directories:
-          - path: groups/management/*/*
-          repoURL: https://github.com/fergalhk-lab/k8s-deployments
-          revision: HEAD
+  - clusters:
+      selector:
+        matchLabels:
+          cluster-type: management
   goTemplate: true
   goTemplateOptions:
   - missingkey=error
@@ -23,14 +16,14 @@ spec:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: management-{{.name}}-{{.path.basename}}
+      name: management-{{.name}}-external-dns
     spec:
       destination:
-        namespace: '{{index .path.segments 2}}'
+        namespace: external-dns
         server: '{{.server}}'
       project: default
       source:
-        path: '{{.path.path}}'
+        path: groups/management/external-dns/external-dns
         repoURL: https://github.com/fergalhk-lab/k8s-deployments
         targetRevision: HEAD
       syncPolicy:

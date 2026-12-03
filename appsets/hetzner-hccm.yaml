@@ -1,21 +1,14 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: hetzner
+  name: hetzner-hccm
   namespace: argocd
 spec:
   generators:
-  - matrix:
-      generators:
-      - clusters:
-          selector:
-            matchLabels:
-              cloud-provider: hetzner
-      - git:
-          directories:
-          - path: groups/hetzner/*/*
-          repoURL: https://github.com/fergalhk-lab/k8s-deployments
-          revision: HEAD
+  - clusters:
+      selector:
+        matchLabels:
+          cloud-provider: hetzner
   goTemplate: true
   goTemplateOptions:
   - missingkey=error
@@ -23,14 +16,14 @@ spec:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: hetzner-{{.name}}-{{.path.basename}}
+      name: hetzner-{{.name}}-hccm
     spec:
       destination:
-        namespace: '{{index .path.segments 2}}'
+        namespace: kube-system
         server: '{{.server}}'
       project: default
       source:
-        path: '{{.path.path}}'
+        path: groups/hetzner/kube-system/hccm
         repoURL: https://github.com/fergalhk-lab/k8s-deployments
         targetRevision: HEAD
       syncPolicy:

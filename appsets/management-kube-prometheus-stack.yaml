@@ -1,0 +1,40 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: management-kube-prometheus-stack
+  namespace: argocd
+spec:
+  generators:
+  - clusters:
+      selector:
+        matchLabels:
+          cluster-type: management
+  goTemplate: true
+  goTemplateOptions:
+  - missingkey=error
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: management-{{.name}}-kube-prometheus-stack
+    spec:
+      destination:
+        namespace: kube-prometheus-stack
+        server: '{{.server}}'
+      project: default
+      source:
+        path: groups/management/kube-prometheus-stack/kube-prometheus-stack
+        repoURL: https://github.com/fergalhk-lab/k8s-deployments
+        targetRevision: HEAD
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        retry:
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 5m
+          limit: 5
+        syncOptions:
+        - ServerSideApply=true

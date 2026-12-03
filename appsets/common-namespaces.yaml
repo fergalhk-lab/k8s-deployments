@@ -1,21 +1,12 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: cni-flannel
+  name: common-namespaces
   namespace: argocd
 spec:
   generators:
-  - matrix:
-      generators:
-      - clusters:
-          selector:
-            matchLabels:
-              deploy-cni: flannel
-      - git:
-          directories:
-          - path: groups/cni-flannel/*/*
-          repoURL: https://github.com/fergalhk-lab/k8s-deployments
-          revision: HEAD
+  - clusters:
+      selector: {}
   goTemplate: true
   goTemplateOptions:
   - missingkey=error
@@ -23,19 +14,19 @@ spec:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: cni-flannel-{{.name}}-{{.path.basename}}
+      name: common-{{.name}}-namespaces
     spec:
       destination:
-        namespace: '{{index .path.segments 2}}'
+        namespace: default
         server: '{{.server}}'
       project: default
       source:
-        path: '{{.path.path}}'
+        path: groups/common/default/namespaces
         repoURL: https://github.com/fergalhk-lab/k8s-deployments
         targetRevision: HEAD
       syncPolicy:
         automated:
-          prune: true
+          prune: false
           selfHeal: true
         retry:
           backoff:

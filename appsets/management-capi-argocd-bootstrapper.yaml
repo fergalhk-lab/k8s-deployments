@@ -1,21 +1,14 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: apps
+  name: management-capi-argocd-bootstrapper
   namespace: argocd
 spec:
   generators:
-  - matrix:
-      generators:
-      - clusters:
-          selector:
-            matchLabels:
-              cluster-type: management
-      - git:
-          directories:
-          - path: groups/apps/*/*
-          repoURL: https://github.com/fergalhk-lab/k8s-deployments
-          revision: HEAD
+  - clusters:
+      selector:
+        matchLabels:
+          cluster-type: management
   goTemplate: true
   goTemplateOptions:
   - missingkey=error
@@ -23,14 +16,14 @@ spec:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: apps-{{.name}}-{{.path.basename}}
+      name: management-{{.name}}-capi-argocd-bootstrapper
     spec:
       destination:
-        namespace: '{{index .path.segments 2}}'
+        namespace: capi-argocd-bootstrapper
         server: '{{.server}}'
       project: default
       source:
-        path: '{{.path.path}}'
+        path: groups/management/capi-argocd-bootstrapper/capi-argocd-bootstrapper
         repoURL: https://github.com/fergalhk-lab/k8s-deployments
         targetRevision: HEAD
       syncPolicy:
