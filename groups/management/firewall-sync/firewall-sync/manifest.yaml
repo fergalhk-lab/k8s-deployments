@@ -65,7 +65,7 @@ spec:
                 secretKeyRef:
                   key: token
                   name: hetzner-token-management
-            image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/firewall-sync:92375daa867dd3c71c8f58f49b021bd3b11ae3b6
+            image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/firewall-sync:6c000a4a294d569daba36e305e2023215926ce7d
             name: main
             resources:
               limits:
@@ -119,7 +119,7 @@ spec:
                 secretKeyRef:
                   key: token
                   name: hetzner-token-apps-01
-            image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/firewall-sync:92375daa867dd3c71c8f58f49b021bd3b11ae3b6
+            image: 740994137039.dkr.ecr.eu-west-1.amazonaws.com/firewall-sync:6c000a4a294d569daba36e305e2023215926ce7d
             name: main
             resources:
               limits:
