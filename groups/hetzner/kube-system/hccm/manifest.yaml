@@ -173,7 +173,9 @@ spec:
             - name: metrics
               containerPort: 8233
           resources:
+            limits:
+              memory: 64Mi
             requests:
               cpu: 100m
-              memory: 50Mi
+              memory: 64Mi
       priorityClassName: "system-cluster-critical"

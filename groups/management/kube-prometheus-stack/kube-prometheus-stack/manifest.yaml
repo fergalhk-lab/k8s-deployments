@@ -76361,6 +76361,12 @@ spec:
               value: http://localhost:3000/api/admin/provisioning/dashboards/reload
             - name: REQ_METHOD
               value: POST
+          resources:
+            limits:
+              memory: 128Mi
+            requests:
+              cpu: 5m
+              memory: 128Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -76399,6 +76405,12 @@ spec:
               value: http://localhost:3000/api/admin/provisioning/datasources/reload
             - name: REQ_METHOD
               value: POST
+          resources:
+            limits:
+              memory: 128Mi
+            requests:
+              cpu: 5m
+              memory: 128Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -76677,10 +76689,10 @@ spec:
             - --kubelet-endpointslice=false
             - --localhost=127.0.0.1
             - --prometheus-config-reloader=quay.io/prometheus-operator/prometheus-config-reloader:v0.89.0
-            - --config-reloader-cpu-request=0
+            - --config-reloader-cpu-request=5m
             - --config-reloader-cpu-limit=0
-            - --config-reloader-memory-request=0
-            - --config-reloader-memory-limit=0
+            - --config-reloader-memory-request=32Mi
+            - --config-reloader-memory-limit=32Mi
             - --thanos-default-base-image=quay.io/thanos/thanos:v0.41.0
             - --secret-field-selector=type!=kubernetes.io/dockercfg,type!=kubernetes.io/service-account-token,type!=helm.sh/release.v1
             - --web.enable-tls=true
@@ -81150,7 +81162,11 @@ spec:
               - ALL
             readOnlyRootFilesystem: true
           resources:
-            {}
+            limits:
+              memory: 64Mi
+            requests:
+              cpu: 10m
+              memory: 64Mi
       restartPolicy: OnFailure
       serviceAccountName: kube-prometheus-stack-admission
       securityContext:
@@ -81218,7 +81234,11 @@ spec:
               - ALL
             readOnlyRootFilesystem: true
           resources:
-            {}
+            limits:
+              memory: 64Mi
+            requests:
+              cpu: 10m
+              memory: 64Mi
       restartPolicy: OnFailure
       serviceAccountName: kube-prometheus-stack-admission
       securityContext:

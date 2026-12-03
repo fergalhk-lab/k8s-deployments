@@ -135,9 +135,11 @@ spec:
         - "--kube-subnet-mgr"
         - "--healthz-port=8081"
         resources:
+          limits:
+            memory: 96Mi
           requests:
             cpu: 100m
-            memory: 50Mi
+            memory: 96Mi
         ports:
         - name: healthz
           containerPort: 8081

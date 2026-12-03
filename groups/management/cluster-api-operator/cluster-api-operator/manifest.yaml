@@ -23039,11 +23039,10 @@ spec:
           protocol: TCP
         resources:
             limits:
-              cpu: 100m
-              memory: 300Mi
+              memory: 256Mi
             requests:
-              cpu: 100m
-              memory: 100Mi
+              cpu: 10m
+              memory: 256Mi
         volumeMounts:
             - mountPath: /tmp/k8s-webhook-server/serving-certs
               name: cert
@@ -23545,6 +23544,15 @@ metadata:
     "helm.sh/hook-weight": "2"
     "argocd.argoproj.io/sync-wave": "2"
 spec:
+  deployment: 
+    containers:
+    - name: manager
+      resources:
+        limits:
+          memory: 128Mi
+        requests:
+          cpu: 10m
+          memory: 128Mi
   version: v1.12.4 
 
 ---
@@ -23559,7 +23567,16 @@ metadata:
     "helm.sh/hook-weight": "2"
     "argocd.argoproj.io/sync-wave": "2"
 spec:
-  version: v1.12.4 
+  version: v1.12.4
+  deployment: 
+    containers:
+    - name: manager
+      resources:
+        limits:
+          memory: 128Mi
+        requests:
+          cpu: 10m
+          memory: 128Mi 
 
 ---
 # Source: cluster-api-operator/templates/core.yaml
@@ -23573,7 +23590,16 @@ metadata:
     "helm.sh/hook-weight": "2"
     "argocd.argoproj.io/sync-wave": "2"
 spec:
-  version: v1.12.4 
+  version: v1.12.4
+  deployment: 
+    containers:
+    - name: manager
+      resources:
+        limits:
+          memory: 128Mi
+        requests:
+          cpu: 30m
+          memory: 128Mi 
 
 ---
 # Source: cluster-api-operator/templates/infra.yaml
@@ -23587,7 +23613,16 @@ metadata:
     "helm.sh/hook-weight": "2"
     "argocd.argoproj.io/sync-wave": "2"
 spec:
-  version: v1.0.11   
+  version: v1.0.11
+  deployment: 
+    containers:
+    - name: manager
+      resources:
+        limits:
+          memory: 96Mi
+        requests:
+          cpu: 10m
+          memory: 96Mi   
 
 ---
 apiVersion: external-secrets.io/v1
