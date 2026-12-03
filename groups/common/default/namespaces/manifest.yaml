@@ -105,3 +105,12 @@ metadata:
   name: "kyverno"
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
+
+---
+# Source: namespaces/templates/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: "teleport"
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
