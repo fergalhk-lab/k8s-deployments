@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: common-k8s-config
+  namespace: argocd
+spec:
+  generators:
+  - clusters:
+      selector: {}
+  goTemplate: true
+  goTemplateOptions:
+  - missingkey=error
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: common-{{.name}}-k8s-config
+    spec:
+      destination:
+        namespace: default
+        server: '{{.server}}'
+      project: default
+      source:
+        path: groups/common/default/k8s-config
+        repoURL: https://github.com/fergalhk-lab/k8s-deployments
+        targetRevision: HEAD
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        retry:
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 5m
+          limit: 5
+        syncOptions:
+        - ServerSideApply=true
