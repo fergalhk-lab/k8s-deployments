@@ -23,7 +23,7 @@ spec:
       sources:
       - helm:
           releaseName: kyverno-policies
-        path: charts/kyverno-policies
+        path: compute/charts/kyverno-policies
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       syncPolicy:

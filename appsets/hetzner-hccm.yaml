@@ -27,7 +27,7 @@ spec:
         helm:
           releaseName: hccm
           valueFiles:
-          - $values/deployments/hetzner/hccm/values.yaml
+          - $values/compute/deployments/hetzner/hccm/values.yaml
         repoURL: https://charts.hetzner.cloud
         targetRevision: 1.39.3
       - ref: values

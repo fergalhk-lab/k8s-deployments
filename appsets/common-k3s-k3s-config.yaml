@@ -25,7 +25,7 @@ spec:
       sources:
       - helm:
           releaseName: k3s-config
-        path: charts/k3s-config
+        path: compute/charts/k3s-config
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       syncPolicy:

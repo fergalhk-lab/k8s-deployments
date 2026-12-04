@@ -26,8 +26,8 @@ spec:
       - helm:
           releaseName: teleport-cluster
           valueFiles:
-          - $values/deployments/management/teleport-cluster/values.yaml
-        path: charts/teleport-cluster
+          - $values/compute/deployments/management/teleport-cluster/values.yaml
+        path: compute/charts/teleport-cluster
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       - ref: values

@@ -26,8 +26,8 @@ spec:
       - helm:
           releaseName: kube-prometheus-stack
           valueFiles:
-          - $values/deployments/management/kube-prometheus-stack/values.yaml
-        path: charts/kube-prometheus-stack
+          - $values/compute/deployments/management/kube-prometheus-stack/values.yaml
+        path: compute/charts/kube-prometheus-stack
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       - ref: values

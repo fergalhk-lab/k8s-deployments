@@ -26,8 +26,8 @@ spec:
       - helm:
           releaseName: cluster-api-operator
           valueFiles:
-          - $values/deployments/management/cluster-api-operator/values.yaml
-        path: charts/cluster-api-operator
+          - $values/compute/deployments/management/cluster-api-operator/values.yaml
+        path: compute/charts/cluster-api-operator
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       - ref: values

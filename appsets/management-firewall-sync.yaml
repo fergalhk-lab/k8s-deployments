@@ -26,8 +26,8 @@ spec:
       - helm:
           releaseName: firewall-sync
           valueFiles:
-          - $values/deployments/management/firewall-sync/values.yaml
-        path: charts/firewall-sync
+          - $values/compute/deployments/management/firewall-sync/values.yaml
+        path: compute/charts/firewall-sync
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       - ref: values

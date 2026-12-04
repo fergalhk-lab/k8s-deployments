@@ -24,8 +24,8 @@ spec:
       - helm:
           releaseName: namespaces
           valueFiles:
-          - $values/deployments/common/namespaces/values.yaml
-        path: charts/namespaces
+          - $values/compute/deployments/common/namespaces/values.yaml
+        path: compute/charts/namespaces
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       - ref: values

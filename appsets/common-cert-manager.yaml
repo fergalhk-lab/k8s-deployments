@@ -25,7 +25,7 @@ spec:
         helm:
           releaseName: cert-manager
           valueFiles:
-          - $values/deployments/common/cert-manager/values.yaml
+          - $values/compute/deployments/common/cert-manager/values.yaml
         repoURL: https://charts.jetstack.io
         targetRevision: 1.20.1
       - ref: values

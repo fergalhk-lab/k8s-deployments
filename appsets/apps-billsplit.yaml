@@ -26,8 +26,8 @@ spec:
       - helm:
           releaseName: billsplit
           valueFiles:
-          - $values/deployments/apps/billsplit/values.yaml
-        path: charts/application
+          - $values/compute/deployments/apps/billsplit/values.yaml
+        path: compute/charts/application
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       - ref: values

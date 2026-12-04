@@ -26,8 +26,8 @@ spec:
       - helm:
           releaseName: dev-main-01
           valueFiles:
-          - $values/deployments/clusters/dev-main-01/values.yaml
-        path: charts/cluster/hetzner
+          - $values/compute/deployments/clusters/dev-main-01/values.yaml
+        path: compute/charts/cluster/hetzner
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       - ref: values

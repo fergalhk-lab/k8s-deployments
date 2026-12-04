@@ -26,8 +26,8 @@ spec:
       - helm:
           releaseName: teleport-config
           valueFiles:
-          - $values/deployments/management/teleport-config/values.yaml
-        path: charts/teleport-config
+          - $values/compute/deployments/management/teleport-config/values.yaml
+        path: compute/charts/teleport-config
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       - ref: values

@@ -26,8 +26,8 @@ spec:
       - helm:
           releaseName: capi-bootstrapper
           valueFiles:
-          - $values/deployments/management/capi-bootstrapper/values.yaml
-        path: charts/capi-bootstrapper
+          - $values/compute/deployments/management/capi-bootstrapper/values.yaml
+        path: compute/charts/capi-bootstrapper
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       - ref: values

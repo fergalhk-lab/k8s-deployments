@@ -27,7 +27,7 @@ spec:
         helm:
           releaseName: ack-iam-controller
           valueFiles:
-          - $values/deployments/management/ack-iam-controller/values.yaml
+          - $values/compute/deployments/management/ack-iam-controller/values.yaml
         repoURL: public.ecr.aws/aws-controllers-k8s
         targetRevision: 1.13.0
       - ref: values

@@ -23,7 +23,7 @@ spec:
       sources:
       - helm:
           releaseName: k8s-config
-        path: charts/k8s-config
+        path: compute/charts/k8s-config
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
         targetRevision: HEAD
       syncPolicy:
