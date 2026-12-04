@@ -1,0 +1,40 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: common-pod-identity-webhook
+  namespace: argocd
+spec:
+  generators:
+  - clusters:
+      selector: {}
+  goTemplate: true
+  goTemplateOptions:
+  - missingkey=error
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: common-{{.name}}-pod-identity-webhook
+    spec:
+      destination:
+        namespace: pod-identity-webhook
+        server: '{{.server}}'
+      project: default
+      sources:
+      - helm:
+          releaseName: pod-identity-webhook
+        path: compute/charts/pod-identity-webhook
+        repoURL: https://github.com/fergalhk-lab/core-infrastructure
+        targetRevision: HEAD
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        retry:
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 5m
+          limit: 5
+        syncOptions:
+        - ServerSideApply=true
