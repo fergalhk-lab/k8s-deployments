@@ -29,10 +29,10 @@ spec:
           - $values/deployments/management/firewall-sync/values.yaml
         path: charts/firewall-sync
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
-        targetRevision: cbd5666b2529287abcc57e55d0547b3f4d8d1167
+        targetRevision: 86dbda6ec00450eee760011353f4bc555a912a63
       - ref: values
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
-        targetRevision: cbd5666b2529287abcc57e55d0547b3f4d8d1167
+        targetRevision: 86dbda6ec00450eee760011353f4bc555a912a63
       syncPolicy:
         automated:
           prune: true
