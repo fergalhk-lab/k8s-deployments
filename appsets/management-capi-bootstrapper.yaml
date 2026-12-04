@@ -29,10 +29,10 @@ spec:
           - $values/deployments/management/capi-bootstrapper/values.yaml
         path: charts/capi-bootstrapper
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
-        targetRevision: caab3e2b5e38b15818b91be4ad83f3a994d8d8b0
+        targetRevision: HEAD
       - ref: values
         repoURL: https://github.com/fergalhk-lab/core-infrastructure
-        targetRevision: caab3e2b5e38b15818b91be4ad83f3a994d8d8b0
+        targetRevision: HEAD
       syncPolicy:
         automated:
           prune: true
