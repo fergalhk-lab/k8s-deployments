@@ -20,10 +20,12 @@ spec:
         namespace: default
         server: '{{.server}}'
       project: default
-      source:
-        path: groups/common/default/k8s-config
-        repoURL: https://github.com/fergalhk-lab/k8s-deployments
-        targetRevision: HEAD
+      sources:
+      - helm:
+          releaseName: k8s-config
+        path: charts/k8s-config
+        repoURL: https://github.com/fergalhk-lab/core-infrastructure
+        targetRevision: 6a80ed9fc0c2d2aa1eb0807d965e1f5d344e07ba
       syncPolicy:
         automated:
           prune: true

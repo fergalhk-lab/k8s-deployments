@@ -22,10 +22,17 @@ spec:
         namespace: ack-iam-controller
         server: '{{.server}}'
       project: default
-      source:
-        path: groups/management/ack-iam-controller/ack-iam-controller
-        repoURL: https://github.com/fergalhk-lab/k8s-deployments
-        targetRevision: HEAD
+      sources:
+      - chart: iam-chart
+        helm:
+          releaseName: ack-iam-controller
+          valueFiles:
+          - $values/deployments/management/ack-iam-controller/values.yaml
+        repoURL: public.ecr.aws/aws-controllers-k8s
+        targetRevision: 1.13.0
+      - ref: values
+        repoURL: https://github.com/fergalhk-lab/core-infrastructure
+        targetRevision: 6a80ed9fc0c2d2aa1eb0807d965e1f5d344e07ba
       syncPolicy:
         automated:
           prune: true

@@ -25,10 +25,17 @@ spec:
         namespace: flannel
         server: '{{.server}}'
       project: default
-      source:
-        path: groups/cni-flannel/flannel/flannel
-        repoURL: https://github.com/fergalhk-lab/k8s-deployments
-        targetRevision: HEAD
+      sources:
+      - chart: flannel
+        helm:
+          releaseName: flannel
+          valueFiles:
+          - $values/deployments/cni-flannel/flannel/values.yaml
+        repoURL: https://flannel-io.github.io/flannel/
+        targetRevision: 0.28.11
+      - ref: values
+        repoURL: https://github.com/fergalhk-lab/core-infrastructure
+        targetRevision: 6a80ed9fc0c2d2aa1eb0807d965e1f5d344e07ba
       syncPolicy:
         automated:
           prune: true

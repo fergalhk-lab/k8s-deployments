@@ -22,10 +22,17 @@ spec:
         namespace: kube-prometheus-stack
         server: '{{.server}}'
       project: default
-      source:
-        path: groups/management/kube-prometheus-stack/kube-prometheus-stack
-        repoURL: https://github.com/fergalhk-lab/k8s-deployments
-        targetRevision: HEAD
+      sources:
+      - helm:
+          releaseName: kube-prometheus-stack
+          valueFiles:
+          - $values/deployments/management/kube-prometheus-stack/values.yaml
+        path: charts/kube-prometheus-stack
+        repoURL: https://github.com/fergalhk-lab/core-infrastructure
+        targetRevision: 6a80ed9fc0c2d2aa1eb0807d965e1f5d344e07ba
+      - ref: values
+        repoURL: https://github.com/fergalhk-lab/core-infrastructure
+        targetRevision: 6a80ed9fc0c2d2aa1eb0807d965e1f5d344e07ba
       syncPolicy:
         automated:
           prune: true

@@ -22,10 +22,17 @@ spec:
         namespace: kube-system
         server: '{{.server}}'
       project: default
-      source:
-        path: groups/hetzner/kube-system/hccm
-        repoURL: https://github.com/fergalhk-lab/k8s-deployments
-        targetRevision: HEAD
+      sources:
+      - chart: hcloud-cloud-controller-manager
+        helm:
+          releaseName: hccm
+          valueFiles:
+          - $values/deployments/hetzner/hccm/values.yaml
+        repoURL: https://charts.hetzner.cloud
+        targetRevision: 1.39.3
+      - ref: values
+        repoURL: https://github.com/fergalhk-lab/core-infrastructure
+        targetRevision: 6a80ed9fc0c2d2aa1eb0807d965e1f5d344e07ba
       syncPolicy:
         automated:
           prune: true
